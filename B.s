@@ -252,9 +252,9 @@ _GetChar:
 
 _Input:
 	; prende il valore di li (lunghezza massima della stringa)
-	lda #$4c ; "l"
+	lda #'L'
 	sta VARNAM
-	lda #$49 ; "i"
+	lda #'I'
 	sta VARNAM+1
 
 	lda #15		; salva in VARPNT il descrittore della variabile li
@@ -366,9 +366,9 @@ Return:
 
 	; cerca "in$"
 	; restituisce VARPNT che punta a un'area di memoria dove, il primo byte è la lunghezza, i successivi 2 sono un puntatore alle locazioni dove è la stringa nel BANK1
-	lda #$49 ; "i"
+	lda #'I'
 	sta VARNAM
-	lda #$ce ; "n" or 128
+	lda #'N' | $80
 	sta VARNAM+1
 
 	lda #15
@@ -481,9 +481,9 @@ _Scroller:
 	sta $d015                          ;e infine rendere visibile
 
 	; cerca "a$"
-	lda #$41 ; "a"
+	lda #'A'
 	sta VARNAM
-	lda #$80 ; 128 per stringa
+	lda #$80
 	sta VARNAM+1
 
 	lda #15
